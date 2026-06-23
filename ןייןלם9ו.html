@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English for Beginners</title>
+<style>
+:root{
+  --navy:#1a2744;--sky:#2e6fda;--gold:#f5c518;
+  --mint:#27c882;--coral:#e8524a;--purple:#8b5cf6;
+  --light:#f0f4ff;--gray:#6b7a99;
+  --shadow:0 2px 12px rgba(26,39,68,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--light);color:var(--navy);font-size:16px;line-height:1.5;direction:rtl;}
+
+header{background:var(--navy);color:#fff;text-align:center;padding:18px 14px 12px;position:sticky;top:0;z-index:100;box-shadow:0 3px 10px rgba(0,0,0,.4);}
+header h1{font-size:1.35rem;letter-spacing:1px;}
+header p{font-size:.76rem;color:#a0b0cc;margin-top:3px;}
+
+nav{display:flex;overflow-x:auto;background:#111e38;scrollbar-width:none;}
+nav::-webkit-scrollbar{display:none;}
+nav button{flex:0 0 auto;background:none;border:none;color:#7a8fb5;padding:11px 18px;font-size:.82rem;font-weight:700;white-space:nowrap;cursor:pointer;border-bottom:3px solid transparent;}
+nav button.active{color:var(--gold);border-bottom-color:var(--gold);}
+
+.page{display:none;padding:14px 13px 30px;max-width:700px;margin:0 auto;}
+.page.active{display:block;}
+.sec-title{font-size:1.05rem;font-weight:800;color:var(--navy);margin-bottom:14px;padding-bottom:7px;border-bottom:3px solid var(--gold);text-align:center;}
+
+/* ABC */
+.legend{display:flex;gap:14px;justify-content:center;margin-bottom:11px;font-size:.77rem;flex-wrap:wrap;}
+.legend span{display:flex;align-items:center;gap:5px;color:var(--gray);}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;}
+.dot.v{background:var(--coral);} .dot.c{background:var(--sky);}
+.abc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin-bottom:16px;}
+.lcard{background:#fff;border-radius:11px;padding:10px 7px;text-align:center;box-shadow:var(--shadow);border:2px solid #d0daf0;}
+.lcard.v{border-color:#ffc5c2;}
+.lbig{font-size:1.9rem;font-weight:900;color:var(--sky);line-height:1;}
+.lsm{font-size:.9rem;color:var(--gray);}
+.lheb{font-size:.95rem;font-weight:700;background:var(--light);border-radius:6px;padding:2px 6px;display:inline-block;color:var(--navy);margin-top:4px;}
+.lex{font-size:.7rem;color:var(--gray);margin-top:3px;}
+
+/* RULE BOX */
+.rbox{background:#fff;border-radius:12px;padding:14px;box-shadow:var(--shadow);margin-bottom:11px;}
+.rbox h3{font-size:.93rem;color:var(--sky);margin-bottom:7px;font-weight:700;}
+.rbox p{font-size:.84rem;margin-bottom:5px;}
+.big-rule{font-size:1.05rem;font-weight:800;text-align:center;padding:9px;border-radius:8px;margin:7px 0;}
+.ar{background:#fff0f0;color:var(--coral);} .anr{background:#e8fff5;color:var(--mint);}
+.tag-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;}
+.tag{border-radius:20px;padding:4px 11px;font-size:.81rem;font-weight:600;direction:ltr;}
+.tag.a{background:#fff0f0;color:var(--coral);} .tag.an{background:#e8fff5;color:var(--mint);}
+
+/* DIGRAPH */
+.dg-group{background:#fff;border-radius:12px;padding:13px;box-shadow:var(--shadow);margin-bottom:11px;}
+.dg-group h3{font-size:.88rem;font-weight:700;color:var(--purple);margin-bottom:9px;border-bottom:1px solid var(--light);padding-bottom:5px;}
+.dg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:7px;}
+.dgcard{background:var(--light);border-radius:9px;padding:9px 10px;display:flex;align-items:center;gap:9px;direction:ltr;}
+.dg-let{font-size:1.4rem;font-weight:900;color:var(--navy);min-width:38px;}
+.dg-heb{font-size:.95rem;font-weight:700;color:var(--sky);}
+.dg-ex{font-size:.7rem;color:var(--gray);}
+
+/* NUMBERS */
+.num-rule{background:#fffbe0;border-left:4px solid var(--gold);border-radius:8px;padding:10px 13px;font-size:.83rem;margin-bottom:11px;}
+.ngroup{background:#fff;border-radius:12px;padding:12px;box-shadow:var(--shadow);margin-bottom:11px;}
+.ngroup h3{font-size:.88rem;font-weight:700;color:var(--navy);margin-bottom:7px;}
+.num-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:5px;}
+.nitem{background:var(--light);border-radius:7px;padding:6px 9px;display:flex;gap:7px;align-items:center;direction:ltr;}
+.nval{font-weight:800;color:var(--navy);min-width:36px;font-size:.87rem;}
+.nword{color:var(--sky);font-size:.79rem;}
+
+/* ══ QUIZ ══ */
+.quiz-wrap{background:#fff;border-radius:14px;padding:16px;box-shadow:var(--shadow);margin-top:16px;border:2px solid var(--gold);}
+.quiz-title{font-size:1rem;font-weight:800;color:var(--navy);margin-bottom:3px;text-align:center;}
+.quiz-sub{font-size:.78rem;color:var(--gray);text-align:center;margin-bottom:14px;}
+
+.qblock{background:var(--light);border-radius:11px;padding:13px;margin-bottom:10px;}
+.qblock.locked{pointer-events:none;}
+.qnum{font-size:.7rem;font-weight:700;color:var(--gray);margin-bottom:3px;}
+.qtext{font-size:.95rem;font-weight:700;margin-bottom:10px;text-align:center;}
+.qtext.ltr{direction:ltr;}
+.opts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
+
+.opt-btn{
+  padding:8px 18px;border-radius:20px;
+  border:2px solid var(--sky);background:#fff;
+  color:var(--sky);font-size:.88rem;font-weight:700;
+  cursor:pointer;direction:ltr;
+  transition:background .1s, border-color .1s;
+}
+.opt-btn:active{transform:scale(.97);}
+.opt-btn.selected{background:var(--sky);color:#fff;}
+
+/* after check */
+.opt-btn.show-correct{background:var(--mint);border-color:var(--mint);color:#fff;}
+.opt-btn.show-wrong{background:var(--coral);border-color:var(--coral);color:#fff;}
+.opt-btn.show-dim{opacity:.35;}
+
+.qfb{font-size:.78rem;margin-top:8px;text-align:center;display:none;direction:rtl;font-weight:700;}
+.qfb.ok{color:var(--mint);}
+.qfb.no{color:var(--coral);}
+
+/* CHECK BTN */
+.check-btn{
+  display:block;width:100%;margin-top:14px;
+  padding:14px;border-radius:12px;
+  background:var(--navy);color:var(--gold);
+  border:none;font-size:1rem;font-weight:800;cursor:pointer;
+}
+.check-btn:disabled{opacity:.35;cursor:default;}
+
+/* SCORE */
+.score-box{display:none;margin-top:14px;background:var(--navy);color:#fff;border-radius:12px;padding:18px;text-align:center;}
+.score-big{font-size:2.4rem;font-weight:900;color:var(--gold);}
+.score-msg{font-size:.9rem;color:#c0d0e8;margin-top:5px;}
+.retry-btn{margin-top:12px;padding:9px 24px;background:var(--gold);color:var(--navy);border:none;border-radius:20px;font-weight:800;font-size:.9rem;cursor:pointer;}
+
+.back-top{display:block;text-align:center;margin-top:16px;padding:10px;background:var(--navy);color:var(--gold);border-radius:10px;font-size:.8rem;font-weight:700;cursor:pointer;border:none;width:100%;}
+footer{text-align:center;font-size:.72rem;color:var(--gray);padding:18px;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🇬🇧 English for Beginners</h1>
+  <p>ABC · A/AN · צירופי אותיות · מספרים</p>
+</header>
+<nav>
+  <button class="active" onclick="showPage('abc',this)">🔤 ABC</button>
+  <button onclick="showPage('aan',this)">📖 A / AN</button>
+  <button onclick="showPage('combos',this)">🔗 צירופים</button>
+  <button onclick="showPage('numbers',this)">🔢 מספרים</button>
+  <button onclick="showPage('cgrules',this)">🔀 C / G</button>
+</nav>
+
+<!-- ══ ABC ══ -->
+<div id="abc" class="page active">
+<div class="sec-title">🔤 האלפבית — ABC</div>
+<div class="legend">
+  <span><span class="dot v"></span>תנועה Vowel</span>
+  <span><span class="dot c"></span>עיצור Consonant</span>
+</div>
+<div class="abc-grid">
+  <div class="lcard v"><div class="lbig">A</div><div class="lsm">a</div><div class="lheb">אָ / אֵי</div><div class="lex">Apple 🍎</div></div>
+  <div class="lcard c"><div class="lbig">B</div><div class="lsm">b</div><div class="lheb">בּ</div><div class="lex">Ball ⚽</div></div>
+  <div class="lcard c"><div class="lbig">C</div><div class="lsm">c</div><div class="lheb">קּ / סּ</div><div class="lex">Cat 🐱</div></div>
+  <div class="lcard c"><div class="lbig">D</div><div class="lsm">d</div><div class="lheb">דּ</div><div class="lex">Dog 🐶</div></div>
+  <div class="lcard v"><div class="lbig">E</div><div class="lsm">e</div><div class="lheb">אֶ / אִי</div><div class="lex">Egg 🥚</div></div>
+  <div class="lcard c"><div class="lbig">F</div><div class="lsm">f</div><div class="lheb">פ (ffff)</div><div class="lex">Fish 🐟</div></div>
+  <div class="lcard c"><div class="lbig">G</div><div class="lsm">g</div><div class="lheb">גּ / ג׳</div><div class="lex">Girl 👧</div></div>
+  <div class="lcard c"><div class="lbig">H</div><div class="lsm">h</div><div class="lheb">הּ (נשיפה)</div><div class="lex">Hat 🎩</div></div>
+  <div class="lcard v"><div class="lbig">I</div><div class="lsm">i</div><div class="lheb">אִ / אַי</div><div class="lex">Ice 🧊</div></div>
+  <div class="lcard c"><div class="lbig">J</div><div class="lsm">j</div><div class="lheb">ג׳</div><div class="lex">Juice 🧃</div></div>
+  <div class="lcard c"><div class="lbig">K</div><div class="lsm">k</div><div class="lheb">קּ</div><div class="lex">Key 🔑</div></div>
+  <div class="lcard c"><div class="lbig">L</div><div class="lsm">l</div><div class="lheb">לּ</div><div class="lex">Lion 🦁</div></div>
+  <div class="lcard c"><div class="lbig">M</div><div class="lsm">m</div><div class="lheb">מּ</div><div class="lex">Moon 🌙</div></div>
+  <div class="lcard c"><div class="lbig">N</div><div class="lsm">n</div><div class="lheb">נּ</div><div class="lex">Nose 👃</div></div>
+  <div class="lcard v"><div class="lbig">O</div><div class="lsm">o</div><div class="lheb">אָ / אוֹ</div><div class="lex">Orange 🍊</div></div>
+  <div class="lcard c"><div class="lbig">P</div><div class="lsm">p</div><div class="lheb">פּ</div><div class="lex">Pen 🖊</div></div>
+  <div class="lcard c"><div class="lbig">Q</div><div class="lsm">q</div><div class="lheb">קּוּ</div><div class="lex">Queen 👑</div></div>
+  <div class="lcard c"><div class="lbig">R</div><div class="lsm">r</div><div class="lheb">רּ</div><div class="lex">Rain 🌧</div></div>
+  <div class="lcard c"><div class="lbig">S</div><div class="lsm">s</div><div class="lheb">סּ</div><div class="lex">Sun ☀️</div></div>
+  <div class="lcard c"><div class="lbig">T</div><div class="lsm">t</div><div class="lheb">טּ</div><div class="lex">Tree 🌳</div></div>
+  <div class="lcard v"><div class="lbig">U</div><div class="lsm">u</div><div class="lheb">אַ / יוּ</div><div class="lex">Umbrella ☂️</div></div>
+  <div class="lcard c"><div class="lbig">V</div><div class="lsm">v</div><div class="lheb">וו (vvvv)</div><div class="lex">Van 🚐</div></div>
+  <div class="lcard c"><div class="lbig">W</div><div class="lsm">w</div><div class="lheb">ווּ (שפתיים)</div><div class="lex">Water 💧</div></div>
+  <div class="lcard c"><div class="lbig">X</div><div class="lsm">x</div><div class="lheb">קְסּ</div><div class="lex">Box 📦</div></div>
+  <div class="lcard c"><div class="lbig">Y</div><div class="lsm">y</div><div class="lheb">יּ</div><div class="lex">Yellow 💛</div></div>
+  <div class="lcard c"><div class="lbig">Z</div><div class="lsm">z</div><div class="lheb">זּ</div><div class="lex">Zero 0️⃣</div></div>
+</div>
+<div id="quiz-abc" class="quiz-wrap"></div>
+<button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆ חזור למעלה</button>
+</div>
+
+<!-- ══ A/AN ══ -->
+<div id="aan" class="page">
+<div class="sec-title">📖 A וְ AN</div>
+<div class="rbox">
+  <h3>📌 הכלל</h3>
+  <p>שניהם = "כלשהו / אחד" — לפני שם עצם יחיד.</p>
+  <div class="big-rule ar">A — לפני עיצור: a book · a car · a dog</div>
+  <div class="big-rule anr">AN — לפני תנועה: an apple · an egg · an orange</div>
+  <p style="font-size:.8rem;color:var(--gray)">💡 הכלל על פי <strong>הצליל</strong>. hour נשמע "אוור" ← an hour</p>
+</div>
+<div class="rbox">
+  <h3>✅ A</h3>
+  <div class="tag-list">
+    <span class="tag a">a book</span><span class="tag a">a car</span><span class="tag a">a dog</span>
+    <span class="tag a">a friend</span><span class="tag a">a girl</span><span class="tag a">a house</span>
+    <span class="tag a">a teacher</span><span class="tag a">a pen</span><span class="tag a">a table</span>
+    <span class="tag a">a university</span><span class="tag a">a uniform</span>
+  </div>
+</div>
+<div class="rbox">
+  <h3>✅ AN</h3>
+  <div class="tag-list">
+    <span class="tag an">an apple</span><span class="tag an">an egg</span><span class="tag an">an island</span>
+    <span class="tag an">an orange</span><span class="tag an">an umbrella</span><span class="tag an">an animal</span>
+    <span class="tag an">an hour</span><span class="tag an">an oven</span><span class="tag an">an idea</span>
+    <span class="tag an">an uncle</span><span class="tag an">an address</span>
+  </div>
+</div>
+<div class="rbox">
+  <h3>⚠️ חריגים</h3>
+  <p>U נשמעת "יו" ← <strong>A</strong>: a university · a uniform</p>
+  <p style="margin-top:5px">H שקטה ← <strong>AN</strong>: an hour · an honest person</p>
+</div>
+<div id="quiz-aan" class="quiz-wrap"></div>
+<button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆ חזור למעלה</button>
+</div>
+
+<!-- ══ COMBOS ══ -->
+<div id="combos" class="page">
+<div class="sec-title">🔗 צירופי אותיות</div>
+<div class="rbox" style="font-size:.84rem;color:var(--gray);text-align:center">שתי אותיות שמתחברות ויוצרות צליל אחד חדש 🔡</div>
+
+<div class="dg-group">
+  <h3>🔤 עיצורים</h3>
+  <div class="dg-grid">
+    <div class="dgcard"><div class="dg-let">ch</div><div><div class="dg-heb">צ׳</div><div class="dg-ex">chair · cheese · chicken</div></div></div>
+    <div class="dgcard"><div class="dg-let">sh</div><div><div class="dg-heb">שׁ</div><div class="dg-ex">shop · ship · she</div></div></div>
+    <div class="dgcard"><div class="dg-let">th</div><div><div class="dg-heb">ת/ד (לשון)</div><div class="dg-ex">the · think · that</div></div></div>
+    <div class="dgcard"><div class="dg-let">ph</div><div><div class="dg-heb">פ (ffff)</div><div class="dg-ex">phone · photo</div></div></div>
+    <div class="dgcard"><div class="dg-let">wh</div><div><div class="dg-heb">ווּ</div><div class="dg-ex">what · where · white</div></div></div>
+    <div class="dgcard"><div class="dg-let">ck</div><div><div class="dg-heb">קּ</div><div class="dg-ex">back · duck · black</div></div></div>
+    <div class="dgcard"><div class="dg-let">ng</div><div><div class="dg-heb">נג (באף)</div><div class="dg-ex">ring · king · sing</div></div></div>
+    <div class="dgcard"><div class="dg-let">kn</div><div><div class="dg-heb">נּ (k שקט)</div><div class="dg-ex">knife · know · knee</div></div></div>
+  </div>
+</div>
+<div class="dg-group">
+  <h3>🔵 תנועות</h3>
+  <div class="dg-grid">
+    <div class="dgcard"><div class="dg-let">ee</div><div><div class="dg-heb">אִי</div><div class="dg-ex">tree · see · feet</div></div></div>
+    <div class="dgcard"><div class="dg-let">ea</div><div><div class="dg-heb">אִי / אֶ</div><div class="dg-ex">eat · bread · teacher</div></div></div>
+    <div class="dgcard"><div class="dg-let">ai</div><div><div class="dg-heb">אֵי</div><div class="dg-ex">rain · train · wait</div></div></div>
+    <div class="dgcard"><div class="dg-let">ay</div><div><div class="dg-heb">אֵי</div><div class="dg-ex">day · play · say</div></div></div>
+    <div class="dgcard"><div class="dg-let">oa</div><div><div class="dg-heb">אוֹ</div><div class="dg-ex">boat · coat · road</div></div></div>
+    <div class="dgcard"><div class="dg-let">oo</div><div><div class="dg-heb">אוּ / אֻ</div><div class="dg-ex">food · moon · book</div></div></div>
+    <div class="dgcard"><div class="dg-let">ou</div><div><div class="dg-heb">אַו / אוּ</div><div class="dg-ex">out · house · you</div></div></div>
+    <div class="dgcard"><div class="dg-let">ow</div><div><div class="dg-heb">אוֹ / אַו</div><div class="dg-ex">snow · now · low</div></div></div>
+    <div class="dgcard"><div class="dg-let">oi</div><div><div class="dg-heb">אוֹי</div><div class="dg-ex">oil · coin · voice</div></div></div>
+    <div class="dgcard"><div class="dg-let">oy</div><div><div class="dg-heb">אוֹי</div><div class="dg-ex">boy · toy · enjoy</div></div></div>
+  </div>
+</div>
+<div class="dg-group">
+  <h3>🟡 תנועה + R</h3>
+  <div class="dg-grid">
+    <div class="dgcard"><div class="dg-let">ar</div><div><div class="dg-heb">אָר</div><div class="dg-ex">car · star · park</div></div></div>
+    <div class="dgcard"><div class="dg-let">er</div><div><div class="dg-heb">אֶר</div><div class="dg-ex">teacher · water · her</div></div></div>
+    <div class="dgcard"><div class="dg-let">ir</div><div><div class="dg-heb">אֶר</div><div class="dg-ex">bird · girl · first</div></div></div>
+    <div class="dgcard"><div class="dg-let">or</div><div><div class="dg-heb">אוֹר</div><div class="dg-ex">for · more · born</div></div></div>
+    <div class="dgcard"><div class="dg-let">ur</div><div><div class="dg-heb">אֶר</div><div class="dg-ex">burn · turn · purple</div></div></div>
+  </div>
+</div>
+<div id="quiz-combos" class="quiz-wrap"></div>
+<button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆ חזור למעלה</button>
+</div>
+
+<!-- ══ NUMBERS ══ -->
+<div id="numbers" class="page">
+<div class="sec-title">🔢 מספרים — עד 1,000</div>
+<div class="num-rule">💡 <strong>כלל:</strong> מאות + <em>and</em> + שאר · 254 = <em>two hundred and fifty-four</em> · עשרות-יחידות = מקף: <em>twenty-one</em></div>
+<div class="ngroup"><h3>1 – 20</h3><div class="num-grid">
+  <div class="nitem"><span class="nval">1</span><span class="nword">one</span></div><div class="nitem"><span class="nval">2</span><span class="nword">two</span></div><div class="nitem"><span class="nval">3</span><span class="nword">three</span></div><div class="nitem"><span class="nval">4</span><span class="nword">four</span></div><div class="nitem"><span class="nval">5</span><span class="nword">five</span></div><div class="nitem"><span class="nval">6</span><span class="nword">six</span></div><div class="nitem"><span class="nval">7</span><span class="nword">seven</span></div><div class="nitem"><span class="nval">8</span><span class="nword">eight</span></div><div class="nitem"><span class="nval">9</span><span class="nword">nine</span></div><div class="nitem"><span class="nval">10</span><span class="nword">ten</span></div><div class="nitem"><span class="nval">11</span><span class="nword">eleven</span></div><div class="nitem"><span class="nval">12</span><span class="nword">twelve</span></div><div class="nitem"><span class="nval">13</span><span class="nword">thirteen</span></div><div class="nitem"><span class="nval">14</span><span class="nword">fourteen</span></div><div class="nitem"><span class="nval">15</span><span class="nword">fifteen</span></div><div class="nitem"><span class="nval">16</span><span class="nword">sixteen</span></div><div class="nitem"><span class="nval">17</span><span class="nword">seventeen</span></div><div class="nitem"><span class="nval">18</span><span class="nword">eighteen</span></div><div class="nitem"><span class="nval">19</span><span class="nword">nineteen</span></div><div class="nitem"><span class="nval">20</span><span class="nword">twenty</span></div>
+</div></div>
+<div class="ngroup"><h3>עשרות</h3><div class="num-grid">
+  <div class="nitem"><span class="nval">20</span><span class="nword">twenty</span></div><div class="nitem"><span class="nval">30</span><span class="nword">thirty</span></div><div class="nitem"><span class="nval">40</span><span class="nword">forty</span></div><div class="nitem"><span class="nval">50</span><span class="nword">fifty</span></div><div class="nitem"><span class="nval">60</span><span class="nword">sixty</span></div><div class="nitem"><span class="nval">70</span><span class="nword">seventy</span></div><div class="nitem"><span class="nval">80</span><span class="nword">eighty</span></div><div class="nitem"><span class="nval">90</span><span class="nword">ninety</span></div>
+</div></div>
+<div class="ngroup"><h3>מאות</h3><div class="num-grid">
+  <div class="nitem"><span class="nval">100</span><span class="nword">one hundred</span></div><div class="nitem"><span class="nval">200</span><span class="nword">two hundred</span></div><div class="nitem"><span class="nval">300</span><span class="nword">three hundred</span></div><div class="nitem"><span class="nval">400</span><span class="nword">four hundred</span></div><div class="nitem"><span class="nval">500</span><span class="nword">five hundred</span></div><div class="nitem"><span class="nval">600</span><span class="nword">six hundred</span></div><div class="nitem"><span class="nval">700</span><span class="nword">seven hundred</span></div><div class="nitem"><span class="nval">800</span><span class="nword">eight hundred</span></div><div class="nitem"><span class="nval">900</span><span class="nword">nine hundred</span></div><div class="nitem"><span class="nval">1000</span><span class="nword">one thousand</span></div>
+</div></div>
+<div class="ngroup"><h3>מורכבים</h3><div class="num-grid">
+  <div class="nitem"><span class="nval">21</span><span class="nword">twenty-one</span></div><div class="nitem"><span class="nval">35</span><span class="nword">thirty-five</span></div><div class="nitem"><span class="nval">47</span><span class="nword">forty-seven</span></div><div class="nitem"><span class="nval">56</span><span class="nword">fifty-six</span></div><div class="nitem"><span class="nval">68</span><span class="nword">sixty-eight</span></div><div class="nitem"><span class="nval">99</span><span class="nword">ninety-nine</span></div><div class="nitem"><span class="nval">101</span><span class="nword">one hundred and one</span></div><div class="nitem"><span class="nval">150</span><span class="nword">one hundred and fifty</span></div><div class="nitem"><span class="nval">254</span><span class="nword">two hundred and fifty-four</span></div><div class="nitem"><span class="nval">375</span><span class="nword">three hundred and seventy-five</span></div><div class="nitem"><span class="nval">750</span><span class="nword">seven hundred and fifty</span></div><div class="nitem"><span class="nval">999</span><span class="nword">nine hundred and ninety-nine</span></div>
+</div></div>
+<div id="quiz-numbers" class="quiz-wrap"></div>
+<button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆ חזור למעלה</button>
+</div>
+
+<!-- ══ C / G RULES ══ -->
+<div id="cgrules" class="page">
+<div class="sec-title">🔀 C וְ G — הצליל משתנה!</div>
+
+<!-- C -->
+<div class="rbox">
+  <h3>🔤 האות C — שני צלילים</h3>
+  <div class="big-rule ar">לפני a · o · u = קּ (כמו K)</div>
+  <div class="big-rule anr">לפני e · i · y = סּ (כמו S)</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+    <div style="background:#fff0f0;border-radius:10px;padding:11px;text-align:center">
+      <div style="font-size:.75rem;font-weight:700;color:var(--coral);margin-bottom:6px">C = קּ</div>
+      <div style="direction:ltr;font-size:.85rem;line-height:1.8">
+        <b>ca</b>t 🐱<br>
+        <b>co</b>at 🧥<br>
+        <b>cu</b>p ☕<br>
+        <b>c</b>l<b>o</b>ck ⏰<br>
+        <b>c</b>ar 🚗<br>
+        <b>c</b>olor 🎨
+      </div>
+    </div>
+    <div style="background:#e8fff5;border-radius:10px;padding:11px;text-align:center">
+      <div style="font-size:.75rem;font-weight:700;color:var(--mint);margin-bottom:6px">C = סּ</div>
+      <div style="direction:ltr;font-size:.85rem;line-height:1.8">
+        <b>ce</b>nt 💰<br>
+        <b>ci</b>ty 🏙️<br>
+        <b>cy</b>cle 🚲<br>
+        <b>c</b>ir<b>c</b>le ⭕<br>
+        <b>c</b>enter 📍<br>
+        i<b>ce</b> 🧊
+      </div>
+    </div>
+  </div>
+  <div style="background:#fffbe0;border-radius:8px;padding:9px 12px;margin-top:10px;font-size:.8rem;color:var(--navy)">
+    💡 <strong>טריק לזכור:</strong> E · I · Y = "רך" → C נהיית סּ רכה<br>
+    A · O · U = "קשה" → C נשארת קּ קשה
+  </div>
+</div>
+
+<!-- G -->
+<div class="rbox">
+  <h3>🔤 האות G — שני צלילים</h3>
+  <div class="big-rule ar">לפני a · o · u = גּ (כמו G בעברית)</div>
+  <div class="big-rule anr">לפני e · i · y = ג׳ (כמו J)</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+    <div style="background:#fff0f0;border-radius:10px;padding:11px;text-align:center">
+      <div style="font-size:.75rem;font-weight:700;color:var(--coral);margin-bottom:6px">G = גּ</div>
+      <div style="direction:ltr;font-size:.85rem;line-height:1.8">
+        <b>ga</b>me 🎮<br>
+        <b>go</b>ld 🥇<br>
+        <b>gu</b>itar 🎸<br>
+        <b>g</b>irl 👧<br>
+        <b>g</b>reen 🟢<br>
+        <b>g</b>lass 🥛
+      </div>
+    </div>
+    <div style="background:#e8fff5;border-radius:10px;padding:11px;text-align:center">
+      <div style="font-size:.75rem;font-weight:700;color:var(--mint);margin-bottom:6px">G = ג׳</div>
+      <div style="direction:ltr;font-size:.85rem;line-height:1.8">
+        <b>ge</b>ntle 🤝<br>
+        <b>gi</b>raffe 🦒<br>
+        <b>gy</b>m 🏋️<br>
+        <b>g</b>iant 🏔️<br>
+        a<b>ge</b> 🎂<br>
+        ma<b>gi</b>c 🪄
+      </div>
+    </div>
+  </div>
+  <div style="background:#fffbe0;border-radius:8px;padding:9px 12px;margin-top:10px;font-size:.8rem;color:var(--navy)">
+    💡 <strong>חשוב!</strong> לא תמיד G לפני e/i/y = ג׳ — יש חריגים:<br>
+    <span style="direction:ltr;display:inline-block;margin-top:4px"><b>gi</b>rl, <b>get</b>, <b>give</b>, <b>gift</b> = גּ רגיל! (לא ג׳)</span>
+  </div>
+</div>
+
+<!-- השוואה -->
+<div class="rbox">
+  <h3>⚖️ השוואה מהירה</h3>
+  <div style="overflow-x:auto">
+    <table style="width:100%;border-collapse:collapse;font-size:.84rem;direction:ltr;text-align:center">
+      <thead>
+        <tr style="background:var(--navy);color:#fff">
+          <th style="padding:8px;border-radius:6px 0 0 0">אות</th>
+          <th style="padding:8px">לפני a/o/u</th>
+          <th style="padding:8px">לפני e/i/y</th>
+          <th style="padding:8px;border-radius:0 6px 0 0">דוגמה</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="background:#fff0f0">
+          <td style="padding:8px;font-weight:900;font-size:1.1rem">C</td>
+          <td style="padding:8px;font-weight:700;color:var(--coral)">קּ (cat)</td>
+          <td style="padding:8px;font-weight:700;color:var(--mint)">סּ (city)</td>
+          <td style="padding:8px">car / cent</td>
+        </tr>
+        <tr style="background:#e8fff5">
+          <td style="padding:8px;font-weight:900;font-size:1.1rem">G</td>
+          <td style="padding:8px;font-weight:700;color:var(--coral)">גּ (game)</td>
+          <td style="padding:8px;font-weight:700;color:var(--mint)">ג׳ (giraffe)*</td>
+          <td style="padding:8px">go / gym</td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="font-size:.72rem;color:var(--gray);margin-top:5px;direction:rtl">* יש חריגים: girl, get, give = גּ</div>
+  </div>
+</div>
+
+<div id="quiz-cgrules" class="quiz-wrap"></div>
+<button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆ חזור למעלה</button>
+</div>
+
+<footer>English for Beginners · אורט אשקלון 🏫</footer>
+
+<script>
+const QUIZZES = {
+  abc:{
+    title:'תרגול — ABC',
+    qs:[
+      {q:'מה הצליל של B?',                            ans:'בּ',                      opts:['פּ','בּ','דּ','מּ'],                                                          fb:['B = בּ — כמו ב׳ בעברית: ball, boy','B = בּ — לא פּ!']},
+      {q:'מה הצליל של F?',                            ans:'פ (ffff)',                 opts:['פּ','בּ','פ (ffff)','וו'],                                                    fb:['שפה תחתונה על שיניים: fish, friend','F = פ (ffff) — לא פּ רגיל!']},
+      {q:'מה ההבדל בין V לבין W?',                    ans:'V=וו שיניים · W=ווּ שפתיים', opts:['אין הבדל','V=וו שיניים · W=ווּ שפתיים','V=ווּ שפתיים · W=וו שיניים','שניהם ווּ'], fb:['van(V) ≠ water(W) — שונים לגמרי!','V = שפה על שיניים. W = שפתיים עגולות']},
+      {q:'איזה אותיות נשמעות כ"קּ"?',                ans:'K · C · Q — שלושתן!',     opts:['K בלבד','K ו-C בלבד','K · C · Q — שלושתן!','C ו-Q בלבד'],                fb:['key / cat / queen — כולן קּ!','שלוש אותיות: K(key) · C(cat) · Q(queen)']},
+      {q:'מה הצליל של Y בתחילת מילה?',               ans:'יּ',                       opts:['אַי','יּ','אִי','ג׳'],                                                        fb:['yes, you, yellow = יּ (בסוף מילה = אִי: happy)','Y בתחילת מילה = יּ. בסוף מילה = אִי']},
+      {q:'מה ה-5 תנועות (Vowels)?',                   ans:'A E I O U',               opts:['A E I O','A E I O U','A E I U Y','A E O U W'],                              fb:['כל שאר 21 האותיות הן עיצורים','חמש התנועות: A · E · I · O · U']},
+      {q:'מה הצליל של C לפני E?',                     ans:'סּ',                       opts:['קּ','סּ','צּ','שׁ'],                                                          fb:['city, cent = סּ. לפני a/o/u = קּ (cat)','לפני e/i/y האות C = סּ']},
+      {q:'מתי H שקטה?',                               ans:'hour · honest · honor',   opts:['תמיד שקטה','לפני עיצורים','hour · honest · honor','לעולם לא שקטה'],        fb:['לכן: AN hour, AN honest person','H שקטה: hour, honest, honor → AN']},
+      {q:'מתי G נשמעת ג׳?',                           ans:'לפני e / i / y',          opts:['תמיד','לפני a/o/u','לפני e / i / y','לעולם לא'],                           fb:['giraffe, gym = ג׳. אבל game, go = גּ','G = ג׳ רק לפני e/i/y']},
+      {q:'איזה אותיות נשמעות כ"ג׳"?',                ans:'J · ו-G לפני e/i/y',      opts:['J בלבד','J · ו-G לפני e/i/y','G בלבד','Z ו-J'],                           fb:['juice=J, giraffe=G לפני e/i','J תמיד ג׳. G = ג׳ רק לפני e/i/y']},
+    ]
+  },
+  aan:{
+    title:'תרגול — A / AN',
+    qs:[
+      {q:'___ apple',          ans:'an', opts:['a','an'], fb:['AN apple — מתחיל בתנועה A',  'AN apple — apple מתחיל בתנועה A']},
+      {q:'___ book',           ans:'a',  opts:['a','an'], fb:['A book — B הוא עיצור',       'A book — מתחיל בעיצור B']},
+      {q:'___ egg',            ans:'an', opts:['a','an'], fb:['AN egg — E הוא תנועה',       'AN egg — מתחיל בתנועה E']},
+      {q:'___ orange',         ans:'an', opts:['a','an'], fb:['AN orange — O הוא תנועה',    'AN orange — מתחיל בתנועה O']},
+      {q:'___ car',            ans:'a',  opts:['a','an'], fb:['A car — C הוא עיצור',        'A car — מתחיל בעיצור C']},
+      {q:'___ umbrella',       ans:'an', opts:['a','an'], fb:['AN umbrella — U נשמעת "אַ"', 'AN umbrella — U כאן = תנועה']},
+      {q:'___ hour',           ans:'an', opts:['a','an'], fb:['AN hour — H שקטה! נשמע "אוור"','AN hour — H שקטה → תנועה → AN']},
+      {q:'___ university',     ans:'a',  opts:['a','an'], fb:['A university — נשמע "יוּ..." = עיצור!','A university — הצליל "יּ" = עיצור → A']},
+      {q:'___ idea',           ans:'an', opts:['a','an'], fb:['AN idea — I הוא תנועה',      'AN idea — מתחיל בתנועה I']},
+      {q:'___ uniform',        ans:'a',  opts:['a','an'], fb:['A uniform — נשמע "יוּ..." = עיצור','A uniform — צליל "יּ" = עיצור → A']},
+      {q:'___ animal',         ans:'an', opts:['a','an'], fb:['AN animal — A הוא תנועה',    'AN animal — מתחיל בתנועה A']},
+      {q:'___ honest person',  ans:'an', opts:['a','an'], fb:['AN honest — H שקטה, נשמע "אונסט"','AN honest — H שקטה → AN']},
+    ]
+  },
+  combos:{
+    title:'תרגול — צירופי אותיות',
+    qs:[
+      {q:'___air = כיסא',        ans:'ch',  opts:['sh','ch','th','ph'],  fb:['chair — ch = צ׳',             'chair = ch+air. ch = צ׳']},
+      {q:'___op = חנות',         ans:'sh',  opts:['sh','ch','ph','wh'],  fb:['shop — sh = שׁ',               'shop = sh+op. sh = שׁ']},
+      {q:'___one = טלפון',       ans:'ph',  opts:['sh','wh','ph','ch'],  fb:['phone — ph = פ (ffff)',        'phone = ph+one. ph = פ']},
+      {q:'r___n = גשם',          ans:'ai',  opts:['ai','ee','oa','oo'],  fb:['rain — ai = אֵי',               'rain = r+ai+n']},
+      {q:'tr___ = עץ',           ans:'ee',  opts:['ai','ee','oa','oo'],  fb:['tree — ee = אִי',               'tree = tr+ee']},
+      {q:'m___n = ירח',          ans:'oo',  opts:['ee','oa','oo','ai'],  fb:['moon — oo = אוּ',               'moon = m+oo+n']},
+      {q:'b___ = סירה',          ans:'oa',  opts:['ee','oa','oo','ai'],  fb:['boat — oa = אוֹ',               'boat = b+oa+t']},
+      {q:'d___ = יום',           ans:'ay',  opts:['ai','ay','ee','oa'],  fb:['day — ay = אֵי (כמו ai)',       'day = d+ay']},
+      {q:'b___ = ציפור',         ans:'ir',  opts:['ar','er','ir','or'],  fb:['bird — ir = אֶר',               'bird = b+ir+d']},
+      {q:'r___ng = טבעת',        ans:'i',   opts:['i','e','a','o'],      fb:['ring — i קצרה באמצע',          'ring = r+i+ng']},
+      {q:'___at = לצפות',        ans:'tch', opts:['ch','tch','sh','ck'], fb:['watch — tch = צ׳',             'watch = w+a+tch']},
+      {q:'f___ = for — מה הצירוף?', ans:'or', opts:['ar','er','ir','or'],fb:['for — or = אוֹר',              'for = f+or. or = אוֹר']},
+    ]
+  },
+  numbers:{
+    title:'תרגול — מספרים',
+    qs:[
+      {q:'כמה זה fifteen?',    ans:'15',                          opts:['50','14','15','16'],                                                                          fb:['fifteen = 15. שים לב: fifty = 50!',          'fifteen = 15. לא fifty (50)']},
+      {q:'כמה זה forty?',      ans:'40',                          opts:['14','40','44','400'],                                                                         fb:['forty = 40',                                 'forty = 40. לא fourteen (14)']},
+      {q:'מה זה 13?',          ans:'thirteen',                    opts:['thirty','thirteen','three-ten','threeteen'],                                                  fb:['thirteen = 13. שים לב: thirty = 30!',        'thirteen ≠ thirty']},
+      {q:'מה זה 50?',          ans:'fifty',                       opts:['fifteen','fiveteen','fifty','fivety'],                                                        fb:['fifty = 50. לא fivety!',                     'fifty = 50. לא fivety ולא fifteen']},
+      {q:'מה זה 21?',          ans:'twenty-one',                  opts:['twenty one','twenty-one','two-ten-one','twentyone'],                                          fb:['twenty-one — חובה מקף!',                    'חייב מקף: twenty-one']},
+      {q:'מה זה 12?',          ans:'twelve',                      opts:['twoteen','ten-two','twelve','twelf'],                                                         fb:['twelve — מיוחד! לא twoteen',                 'twelve = 12. מיוחד כמו eleven']},
+      {q:'מה זה 100?',         ans:'one hundred',                 opts:['hundred','one hundred','hundred one','ten hundred'],                                          fb:['one hundred (או: a hundred)',                 'תמיד צריך one/a לפני hundred']},
+      {q:'מה זה 250?',         ans:'two hundred and fifty',       opts:['two hundred fifty','two hundred and fifty','two fifty','two hundreds fifty'],                 fb:['two hundred AND fifty — חובה and!',          'חייב and בין מאות לשאר']},
+      {q:'כמה זה eighty?',     ans:'80',                          opts:['18','88','80','800'],                                                                         fb:['eighty = 80. שים לב: eighteen = 18!',        'eighty = 80. eighteen = 18']},
+      {q:'מה זה 999?',         ans:'nine hundred and ninety-nine',opts:['nine hundred ninety nine','nine hundred and ninety-nine','nine nine nine','nine hundreds and ninety-nine'],fb:['nine hundred and ninety-nine ✓','and + מקף בין עשרות ליחידות']},
+    ]
+  },
+  cgrules:{
+    title:'תרגול — C וְ G',
+    qs:[
+      // C questions
+      {q:'מה הצליל של C במילה CAT?',      ans:'קּ',  opts:['קּ','סּ','צ׳','שׁ'],          fb:['cat — C לפני A = קּ',            'C לפני a/o/u = קּ תמיד']},
+      {q:'מה הצליל של C במילה CITY?',     ans:'סּ',  opts:['קּ','סּ','ג׳','כּ'],          fb:['city — C לפני I = סּ',           'C לפני e/i/y = סּ']},
+      {q:'מה הצליל של C במילה CENT?',     ans:'סּ',  opts:['קּ','סּ','צּ','כּ'],          fb:['cent — C לפני E = סּ',           'C לפני e = סּ (כמו S)']},
+      {q:'מה הצליל של C במילה CUP?',      ans:'קּ',  opts:['קּ','סּ','כּ','צ׳'],          fb:['cup — C לפני U = קּ',            'C לפני a/o/u = קּ']},
+      {q:'מה הצליל של C במילה CYCLE?',    ans:'סּ',  opts:['קּ','סּ','כּ','צ׳'],          fb:['cycle — C לפני Y = סּ',          'C לפני y = סּ']},
+      {q:'מה הצליל של C במילה COLOR?',    ans:'קּ',  opts:['קּ','סּ','צ׳','שׁ'],          fb:['color — C לפני O = קּ',          'C לפני o = קּ']},
+      // G questions
+      {q:'מה הצליל של G במילה GAME?',     ans:'גּ',  opts:['גּ','ג׳','ז׳','כּ'],          fb:['game — G לפני A = גּ',           'G לפני a/o/u = גּ רגיל']},
+      {q:'מה הצליל של G במילה GIRAFFE?',  ans:'ג׳',  opts:['גּ','ג׳','ז׳','ג'],           fb:['giraffe — G לפני I = ג׳',        'G לפני i = ג׳ (כמו J)']},
+      {q:'מה הצליל של G במילה GYM?',      ans:'ג׳',  opts:['גּ','ג׳','יּ','ז׳'],          fb:['gym — G לפני Y = ג׳',            'G לפני y = ג׳']},
+      {q:'מה הצליל של G במילה GOLD?',     ans:'גּ',  opts:['גּ','ג׳','ז׳','שׁ'],          fb:['gold — G לפני O = גּ',           'G לפני o = גּ']},
+      {q:'מה הצליל של G במילה GIRL?',     ans:'גּ',  opts:['גּ','ג׳','ז׳','כּ'],          fb:['girl — חריג! G לפני I אבל = גּ', 'girl הוא חריג — G לפני i אבל נשמע גּ!']},
+      {q:'מה הצליל של G במילה MAGIC?',    ans:'ג׳',  opts:['גּ','ג׳','כּ','ז׳'],          fb:['magic — G לפני I = ג׳',          'maGIc — G לפני i = ג׳']},
+      // mixed C+G
+      {q:'C במילה CIRCLE — איזה צליל?',   ans:'סּ',  opts:['קּ','סּ','צ׳','כּ'],          fb:['cirCle — C לפני I = סּ',         'C לפני i = סּ']},
+      {q:'G במילה GENTLE — איזה צליל?',   ans:'ג׳',  opts:['גּ','ג׳','ז׳','כּ'],          fb:['Gentle — G לפני E = ג׳',         'G לפני e = ג׳']},
+      {q:'C במילה ICE — איזה צליל?',      ans:'סּ',  opts:['קּ','סּ','צ׳','שׁ'],          fb:['iCe — C לפני E = סּ',            'C לפני e = סּ']},
+    ]
+  }
+};
+
+const state = {}; // state[qid][i] = chosen option string or null
+
+function buildQuiz(qid) {
+  const data = QUIZZES[qid];
+  state[qid] = new Array(data.qs.length).fill(null);
+
+  let html = `<div class="quiz-title">🧠 ${data.title}</div>`;
+  html += `<div class="quiz-sub">בחר תשובה לכל שאלה ← לחץ "בדוק תשובות"</div>`;
+
+  data.qs.forEach((q, i) => {
+    const isLtr = /^[a-zA-Z_]/.test(q.q) || q.q.startsWith('___');
+    const opts = shuffle([...q.opts]);
+    html += `<div class="qblock" id="${qid}Q${i}">`;
+    html += `<div class="qnum">שאלה ${i+1} / ${data.qs.length}</div>`;
+    html += `<div class="qtext${isLtr?' ltr':''}">${q.q}</div>`;
+    html += `<div class="opts">`;
+    opts.forEach(opt => {
+      html += `<button class="opt-btn" id="${qid}Q${i}O${esc(opt)}" onclick="pick('${qid}',${i},'${esc(opt)}')">${opt}</button>`;
+    });
+    html += `</div><div class="qfb" id="${qid}FB${i}"></div></div>`;
+  });
+
+  html += `<button class="check-btn" id="${qid}Check" onclick="checkAll('${qid}')" disabled>✅ בדוק תשובות</button>`;
+  html += `<div class="score-box" id="${qid}Score"></div>`;
+  document.getElementById('quiz-'+qid).innerHTML = html;
+}
+
+function pick(qid, i, opt) {
+  // if already locked (after check), ignore
+  const block = document.getElementById(`${qid}Q${i}`);
+  if (block.classList.contains('locked')) return;
+
+  // deselect all buttons in this question
+  block.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+
+  // toggle: if same option clicked again, deselect
+  if (state[qid][i] === opt) {
+    state[qid][i] = null;
+  } else {
+    state[qid][i] = opt;
+    document.getElementById(`${qid}Q${i}O${esc(opt)}`).classList.add('selected');
+  }
+
+  // enable check button only when ALL questions have an answer
+  const allAnswered = state[qid].every(v => v !== null);
+  document.getElementById(`${qid}Check`).disabled = !allAnswered;
+}
+
+function checkAll(qid) {
+  const data = QUIZZES[qid];
+  let correct = 0;
+
+  data.qs.forEach((q, i) => {
+    const chosen = state[qid][i];
+    const isOk = chosen === q.ans;
+    if (isOk) correct++;
+
+    const block = document.getElementById(`${qid}Q${i}`);
+    block.classList.add('locked');
+
+    // colour buttons
+    block.querySelectorAll('.opt-btn').forEach(b => {
+      const t = b.textContent;
+      if (t === q.ans)      { b.classList.remove('selected'); b.classList.add('show-correct'); }
+      else if (t === chosen){ b.classList.remove('selected'); b.classList.add('show-wrong'); }
+      else                  { b.classList.add('show-dim'); }
+    });
+
+    // feedback
+    const fb = document.getElementById(`${qid}FB${i}`);
+    fb.textContent = isOk ? '✅ ' + q.fb[0] : '❌ ' + q.fb[1];
+    fb.className = 'qfb ' + (isOk ? 'ok' : 'no');
+    fb.style.display = 'block';
+  });
+
+  const total = data.qs.length;
+  const pct = Math.round(correct/total*100);
+  const msg = pct===100 ? '🏆 מושלם! כל התשובות נכונות!' : pct>=80 ? '👍 כל הכבוד!' : pct>=60 ? '📚 טוב! אפשר עוד קצת תרגול' : '🔄 תחזור על החומר ונסה שוב';
+  const s = document.getElementById(`${qid}Score`);
+  s.innerHTML = `<div class="score-big">${correct} / ${total}</div><div class="score-msg">${msg}</div><button class="retry-btn" onclick="buildQuiz('${qid}');window.scrollTo({top:document.getElementById('quiz-${qid}').offsetTop-80,behavior:'smooth'})">🔄 נסה שוב</button>`;
+  s.style.display = 'block';
+  document.getElementById(`${qid}Check`).style.display = 'none';
+  setTimeout(()=>s.scrollIntoView({behavior:'smooth',block:'nearest'}), 100);
+}
+
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0});
+}
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function esc(s){return s.replace(/\\/g,'\\\\').replace(/'/g,"\\'");}
+
+buildQuiz('abc');
+buildQuiz('aan');
+buildQuiz('combos');
+buildQuiz('numbers');
+buildQuiz('cgrules');
+</script>
+</body>
+</html>
